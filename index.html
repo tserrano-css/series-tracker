@@ -1729,6 +1729,7 @@ async function updateSingleScores() {
           if (tmid && tmtype) {
             fmt('TMDB ID', s.tmid ?? '—', tmid);
             setVal('editTmid', tmid); setVal('editTmtype', tmtype);
+            tmdbError = null;   // /find l'ha resolt: l'avís de Wikidata ja no aplica
           }
         } catch (e) { /* es reportarà a sota si segueix sense tmid */ }
       }
@@ -1751,6 +1752,7 @@ async function updateSingleScores() {
             if (tmid && tmtype) {
               fmt('TMDB ID', s.tmid ?? '—', tmid);
               setVal('editTmid', tmid); setVal('editTmtype', tmtype);
+              tmdbError = null;
               d = await fetchDetail(tmdbKey);
             }
           } catch (e) { /* es reportarà a sota amb l'status_message original */ }
