@@ -909,7 +909,7 @@ function getMainPlatform(p) {
   if (l.includes('netflix')) return 'Netflix';
   if (l.includes('amazon') || l.includes('prime video') || l.includes('primevideo')) return 'Prime Video';
   if (l.includes('disney')) return 'Disney+';
-  if (l.includes('max') && !l.includes('moviestar') && !l.includes('movistar')) return 'HBO MAX';
+  if ((l.includes('max') || l.includes('hbo')) && !l.includes('moviestar') && !l.includes('movistar')) return 'HBO MAX';
   if (l.includes('apple')) return 'Apple TV';
   if (l.includes('moviestar') || l.includes('movistar')) return 'Movistar+';
   if (l.includes('filmin')) return 'Filmin';
@@ -929,6 +929,11 @@ function getMainPlatform(p) {
   if (l.includes('tivify')) return 'Tivify';
   if (l.includes('rtve') || l.includes('tve') || l.includes('telecinco')) return 'TV España';
   return 'Otra';
+}
+
+function platformList(p) {
+  const parts = String(p || '').split(',').map(x => x.trim()).filter(Boolean);
+  return parts.length ? parts.map(getMainPlatform) : ['Otra'];
 }
 
 
@@ -1014,7 +1019,7 @@ function applyFilters() {
     if (animFilter === 'only' && !s.a) return false;
     if (animFilter === 'exclude' && s.a) return false;
     if (activeFilters.estrena && !(s.es && s.es.trim())) return false;
-    if (plat && s.pm !== plat) return false;
+    if (plat && !platformList(s.p).includes(plat)) return false;
     if (q && !normSearch(s.t).includes(q) && !normSearch(s.ot).includes(q) && !normSearch(s.p).includes(q)) return false;
     return true;
   });
